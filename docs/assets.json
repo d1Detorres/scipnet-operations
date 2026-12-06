@@ -1,0 +1,35 @@
+[
+  {
+    "path": "public/media/foundation-logo.png",
+    "creator": "far2 and Aelanna",
+    "license": "CC BY-SA 3.0",
+    "source": "https://scp-wiki.wikidot.com/art:foundation-icons",
+    "changes": "Resized and inverted for dark display."
+  },
+  {
+    "path": "public/media/command.webp",
+    "creator": "SCiPNET Operations (generated artwork)",
+    "license": "CC BY-SA 3.0 to the extent rights apply",
+    "source": "https://github.com/d1Detorres/scipnet-operations",
+    "changes": "Original fictional command-center illustration, resized and encoded to WebP. Also available as command-small.webp."
+  },
+  {
+    "path": "public/archives-index.json",
+    "creator": "Individual authors identified in entries",
+    "license": "CC BY-SA 3.0",
+    "source": "https://d1detorres.github.io/scipnet-archives/",
+    "changes": "Curated source excerpts and attribution used for private drafts."
+  },
+  {
+    "path": "Inter, Barlow Condensed, IBM Plex Mono",
+    "creator": "Rasmus Andersson, Jeremy Tribby, IBM",
+    "license": "SIL OFL 1.1",
+    "source": "https://fontsource.org/"
+  },
+  {
+    "path": "Lucide icons",
+    "creator": "Lucide contributors",
+    "license": "ISC",
+    "source": "https://lucide.dev/license"
+  }
+]
