@@ -25,6 +25,7 @@ test('public landing, responsive layout, and isolated demo perspectives',async({
  await page.getByRole('link',{name:'Explore the Site-19 demo'}).click();
  await expect(page.getByRole('heading',{name:'Command center'})).toBeVisible();
  await expect(page.getByText('Read-only demonstration.',{exact:false})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(await page.evaluate(()=>innerWidth));
  await capture(page,info,'operations-demo');
  await page.getByLabel('Demo perspective').selectOption('0');
  await expect(page.getByText('Site-19 orientation',{exact:true})).toBeVisible();
@@ -65,6 +66,9 @@ test('owner and member share live incidents while records remain classified',asy
   await page.getByRole('button',{name:'Create organization',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Command center',level:1})).toBeVisible();
   const url=new URL(page.url());const org=url.hash.split('/')[2];
+  const secondReply=await page.request.post('/api/rpc/ops_create',{data:{name:'Other facility',code:'OTHER',template:'blank',character:'Director South'}});
+  expect(secondReply.ok()).toBe(true);
+  const otherOrg=(await secondReply.json()).id;
   const goto=async (target,actor=page)=>actor.goto('./#/work/'+org+'/'+target);
   await goto('settings');
   await page.getByLabel('Invitation label').fill('Test invitation');
@@ -95,6 +99,8 @@ test('owner and member share live incidents while records remain classified',asy
   await goto('dashboard',peer);
   const peerCall=await peer.request.post('/api/rpc/ops_query',{data:{org,action:'search',q:'Restricted calibration'}});
   expect(await peerCall.json()).toEqual([]);
+  const isolated=await peer.request.post('/api/rpc/ops_query',{data:{org:otherOrg,action:'roster'}});
+  expect(isolated.status()).toBe(403);
   await goto('incident/new');
   await page.getByLabel('Title',{exact:true}).fill('Containment exercise '+suffix);
   await page.getByLabel('Assigned facility',{exact:true}).selectOption({label:'Site-19'});
@@ -110,7 +116,14 @@ test('owner and member share live incidents while records remain classified',asy
   await peer.getByRole('button',{name:'Run'}).click();
   await expect(peer.getByRole('log')).toContainText('Researcher East');
   await goto('dashboard');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(await page.evaluate(()=>innerWidth));
   await capture(page,info,'operations-workspace');
+  await page.getByRole('button',{name:'Appearance settings'}).click();
+  await page.getByLabel('Interface theme').selectOption('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  await page.getByRole('button',{name:'Appearance settings'}).click();
+  const qa=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  expect(qa.violations.map(x=>[x.id,x.nodes.map(n=>n.target)])).toEqual([]);
   await page.reload();await expect(page.getByRole('heading',{name:'Command center'})).toBeVisible();
  }finally{await peerContext.close();}
 });

@@ -5,7 +5,7 @@ import type {Clearance,Invite,Personnel,Role,Unit} from '../lib/types';
 import {dateField,errorText,facilityStates,kindPermissions,kindTitles,optional,permissions,timeValue,useQuery,value} from '../lib/ui';
 import {ActionForm,DutyTag,Empty,GoLink,Loading,PageHead,Pager,Panel,Problem,Success,Tag,Time} from './Common';
 import {useOps} from './Context';
-import {clearName,FacilityPlan,personCode,unitName} from './Dashboard';
+import {clearName,effectiveLevel,FacilityPlan,personCode,unitName} from './Dashboard';
 import {ClearanceSelect,UnitSelect} from './Records';
 
 function PersonDetail({person}:{person:Personnel}){
@@ -20,7 +20,7 @@ function PersonDetail({person}:{person:Personnel}){
    <PageHead label={personCode(person.id)} title={person.character} description={person.callsign||unitName(config,person.rank)} actions={<GoLink href={path('personnel')}>Back to roster</GoLink>}/>
    {message&&<Success>{message}</Success>}{error&&<Problem>{error}</Problem>}
    <div className="workspace-pair"><Panel title="Personnel file" label="CHARACTER RECORD">
-    <div className="actions"><DutyTag state={person.status}/><DutyTag state={person.duty}/><Tag tone="warn">LEVEL {person.temporary_clearance??person.clearance}</Tag></div>
+    <div className="actions"><DutyTag state={person.status}/><DutyTag state={person.duty}/><Tag tone="warn">LEVEL {effectiveLevel(config,person)}</Tag></div>
     <dl className="details-grid"><dt>Department</dt><dd>{unitName(config,person.department)}</dd><dt>Rank</dt><dd>{unitName(config,person.rank)}</dd>
     <dt>Facility</dt><dd>{unitName(config,person.facility)}</dd><dt>Unit</dt><dd>{unitName(config,person.task_force)}</dd><dt>Joined</dt><dd><Time value={person.joined_at}/></dd></dl>
     <p className="info-copy">{person.biography||'No biography on file.'}</p>
@@ -80,7 +80,7 @@ export function PersonnelPage({id}:{id?:string}){
   {state.data&&roster.length===0&&<Empty>No visible personnel match the query.</Empty>}
   {roster.length>0&&<div className="table-wrap"><table><thead><tr><th>Personnel</th><th>Department / Rank</th><th>Access</th><th>Status</th></tr></thead><tbody>
    {roster.map(p=><tr key={p.id}><td><a href={path('personnel/'+p.id)}>{p.character}</a><small>{personCode(p.id)}</small></td>
-    <td>{unitName(config,p.department)}<small>{unitName(config,p.rank)}</small></td><td><Tag tone="warn">LEVEL {p.temporary_clearance??p.clearance}</Tag></td>
+    <td>{unitName(config,p.department)}<small>{unitName(config,p.rank)}</small></td><td><Tag tone="warn">LEVEL {effectiveLevel(config,p)}</Tag></td>
     <td><DutyTag state={p.status==='active'?p.duty:p.status}/></td></tr>)}</tbody></table></div>}
   <Pager count={roster.length} onPrevious={after?()=>setCursors(cursors.slice(0,-1)):undefined} onNext={state.data&&state.data.length>25?()=>setCursors([...cursors,roster.at(-1)!.id]):undefined}/>
  </Panel></>;
@@ -227,5 +227,12 @@ export function Settings(){
    </Panel>
   </div>
   <div className="actions"><GoLink href={path('personnel')}><DoorOpen size={16}/> Assign roles in Personnel</GoLink><GoLink href={path('audit')}><ShieldCheck size={16}/> Review audit log</GoLink></div>
+  <details className="rule-panel"><summary>Recover the owner’s document access</summary>
+   <p className="info-copy">Remove an explicit denial against your own account for a known record. Other clearance and compartment requirements still apply, and this action is recorded.</p>
+   <ActionForm submit="Remove my explicit denial" notice="Recovery operation recorded." onSave={d=>mutate('record_recover',{id:value(d,'record'),reason:value(d,'reason')})}>
+    <label>Record ID<input name="record" required minLength={36} maxLength={36}/></label>
+    <label>Reason<input name="reason" required maxLength={500}/></label>
+   </ActionForm>
+  </details>
  </>}</>;
 }

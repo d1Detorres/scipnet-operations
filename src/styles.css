@@ -212,7 +212,7 @@ td small,.listing small,.search-list small{display:block;font-size:.73rem;color:
 .duties fieldset{display:flex;align-items:end;padding-top:10px;gap:6px}
 .duties label{flex:1}
 .duties .form-actions{margin:0}
-.facility-plan{position:relative;min-height:195px;aspect-ratio:2.4;overflow:hidden;border:1px solid #475151;border-radius:3px;background:#151c1e;color:#b8c9c4}
+.facility-plan{position:relative;width:100%;min-height:195px;aspect-ratio:2.4;overflow:hidden;border:1px solid #475151;border-radius:3px;background:#151c1e;color:#b8c9c4}
 .plan-lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 20px,#60727537 20px 21px),repeating-linear-gradient(0deg,transparent 0 20px,#60727537 20px 21px)}
 .facility-plan>p{position:relative;padding:10px}
 .plan-zone{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;overflow:hidden;border:1px solid #708987;background:#344746;color:#e0ece8;text-align:center;padding:2px}
@@ -319,7 +319,7 @@ dialog::backdrop{background:#0b0d0ec8}
  .workspace-header{padding-inline:8px;gap:4px}.workspace-header .brand{min-width:0;margin-right:auto}
  .workspace-tools{gap:1px;margin-left:0}.workspace-tools .icon-button{min-width:32px}.global-search{position:relative;min-width:32px;width:32px;padding:4px;justify-content:center}
  .global-search span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.global-search kbd,.org-switch span,.org-switch svg{display:none}
- .org-switch{padding-left:3px}.org-switch b{font-size:.68rem}
+ .org-switch{padding-left:3px;max-width:60px;overflow:hidden}.org-switch b{font-size:.68rem;overflow:hidden;text-overflow:ellipsis}
  .menu-toggle{display:grid;min-width:31px}.workspace-layout{display:block}.workspace-nav{display:none}
  .workspace-nav.drawer-open{position:fixed;inset:var(--head) auto 0 0;height:auto;width:min(270px,85vw);display:block;z-index:13;box-shadow:14px 0 26px #0008}
  .workspace-main{padding:12px 10px 20px}.workspace-hero{min-height:188px;padding:14px;gap:7px}.workspace-hero h1{font-size:clamp(3rem,11vw,4.4rem)}

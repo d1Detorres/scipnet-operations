@@ -13,3 +13,5 @@ Application tables default to no direct browser access. RLS is enabled throughou
 Audit rows are server-generated. Ordinary clients and organization administrators have no audit-write endpoint. Audit visibility also checks access to classified target records. The owner can remove a named denial against their own account using a separately audited recovery operation, which never returns record contents.
 
 Revocation is immediate on the next server request. Material already viewed, copied, or downloaded may persist outside the service. Download via the application passes the handler’s current authorization check.
+
+The Supabase advisor flags the explicit callable security-definer RPCs for review. They are the intended API surface. The directory is the only anonymous RPC and returns the selected public listing fields. Authenticated RPCs derive the caller from the session and apply the checks above. Review any future grant or security-definer change against the [Supabase advisor guidance](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).

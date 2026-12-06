@@ -5,7 +5,7 @@ import type {AuditLine,Notice,Personnel,RecordDetail,SearchHit} from '../lib/typ
 import {errorText,kindTitles,value,useQuery} from '../lib/ui';
 import {ActionForm,DutyTag,Empty,GoLink,Loading,PageHead,Pager,Panel,Problem,Time} from './Common';
 import {useOps} from './Context';
-import {personCode,unitName} from './Dashboard';
+import {effectiveLevel,personCode,unitName} from './Dashboard';
 import {Markdown} from './Records';
 
 export function SearchDialog({open,close}:{open:boolean;close:()=>void}){
@@ -126,7 +126,7 @@ export function Terminal(){
      if(cmd==='CLEAR')setOutput([]);
      else if(cmd==='HELP')add('HELP · WHOAMI · STATUS · CLEARANCE · PERSONNEL · SEARCH <term> · OPEN <record ID or title> · FACILITIES · DEPARTMENTS · MTF · INCIDENTS · ORDERS · NOTIFICATIONS · DUTY <status> · CLEAR');
      else if(cmd==='WHOAMI')add(config.me.character+' · '+personCode(config.me.id)+' · '+unitName(config,config.me.rank));
-     else if(cmd==='CLEARANCE')add('Level '+(config.me.temporary_clearance??config.me.clearance));
+     else if(cmd==='CLEARANCE')add('Level '+effectiveLevel(config));
      else if(cmd in route)add(anchor(route[cmd],cmd+' — Open directory'));
      else if(cmd==='STATUS'){const s=await query<{incidents:number;members:number}>(org,'dashboard');add(s.incidents+' active authorized incidents · '+s.members+' visible personnel.');}
      else if(cmd==='DUTY'){if(!args)add('Current duty status: '+config.me.duty);else {await mutate('self_update',{duty:args});add('Duty status updated.');}}

@@ -1,11 +1,16 @@
 import {Activity,ArrowUpRight,Building2,CalendarClock,FileText,MapPinned,Radio,Shield,UsersRound} from 'lucide-react';
 import {query} from '../lib/backend';
-import type {Config,RecordRow,Summary,Unit} from '../lib/types';
+import type {Config,Personnel,RecordRow,Summary,Unit} from '../lib/types';
 import {duties,kindTitles,link,useQuery,value} from '../lib/ui';
 import {ActionForm,DutyTag,Empty,GoLink,Loading,MonitorStatus,PageHead,Panel,Problem,Tag,Time} from './Common';
 import {useOps} from './Context';
 export const unitName=(config:Config,id:string|null|undefined)=>config.units.find(row=>row.id===id)?.name||'Unassigned';
 export const clearName=(config:Config,level:number)=>config.clearances.find(row=>row.level===level)?.label||'Level '+level;
+export function effectiveLevel(config:Config,person:Personnel=config.me){
+ const positions=new Map(config.clearances.map(row=>[row.level,row.position]));
+ const temporary=person.temporary_clearance;
+ return temporary!==null&&(positions.get(temporary)??-1)>(positions.get(person.clearance)??0)?temporary:person.clearance;
+}
 export const personCode=(id:string)=>'PERS-'+id.slice(0,6).toUpperCase();
 export function FacilityPlan({rows,select}:{rows:Unit[];select?:(row:Unit)=>void}){
  return <div className="facility-plan" aria-label="Fictional facility floor plan">
@@ -26,7 +31,7 @@ export function RecentTable({rows,path}:{rows:RecordRow[];path:(r:RecordRow)=>st
  </tbody></table></div>;
 }
 export function PersonnelCard({config}:{config:Config}){
- const p=config.me,clear=p.temporary_clearance??p.clearance;
+ const p=config.me,clear=effectiveLevel(config);
  return <article className="identity-card">
    <header><span>SCP FOUNDATION</span><span>PERSONNEL IDENTIFICATION</span></header>
    <div className="identity-content"><div className="identity-icon"><Shield size={37}/></div><div><p className="eyebrow">{personCode(p.id)}</p><h3>{p.character}</h3><p>{unitName(config,p.rank)} · {unitName(config,p.department)}</p><Tag tone="warn">LEVEL {clear} · {clearName(config,clear)}</Tag></div></div>

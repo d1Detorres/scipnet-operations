@@ -19,7 +19,9 @@ function Application(){
  const [account,setAccount]=useState<Account|null>(null),[loading,setLoading]=useState(true);
  const path=usePath(),[route,query='']=path.split('?'), segments=route.split('/').filter(Boolean),search=new URLSearchParams(query);
  const [view,org,screen,id]=segments;
+ const needsAccount=Boolean(new URLSearchParams(location.search).get('auth'))||['signin','register','recover','reset','create','join','work','organizations'].includes(view);
  useEffect(()=>{
+   if(!needsAccount)return;
    let active=true;
    const off=watchAccount((person,recovery)=>{if(active){setAccount(person);if(recovery)navigate('/reset');}});
    void getAccount().then(user=>{
@@ -31,7 +33,7 @@ function Application(){
      else if(context==='verified'&&user)navigate('/organizations');
    }).catch(()=>null).finally(()=>{if(active)setLoading(false);});
    return()=>{active=false;off();};
- },[]);
+ },[needsAccount]);
  useEffect(()=>{
   if(location.hash.startsWith('#/'))window.scrollTo(0,0);
   document.title=(!view?'Foundation roleplay':view==='work'?'Organization workspace':view==='demo'?'Site-19 demonstration':view.replaceAll('-',' '))+' · SCiPNET Operations';

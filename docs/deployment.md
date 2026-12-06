@@ -8,6 +8,8 @@
 
 The frontend supports a GitHub organization/user base path or a custom origin. Update the Auth allowlist and the Edge Function's `OPS_WEB_ORIGINS` setting when moving to a custom domain.
 
+An Operations-only custom origin also isolates browser session storage from other sites served under the same GitHub Pages account origin. Enable it before hosting unrelated or untrusted content on that origin.
+
 ## Supabase
 
 Link the Supabase CLI to the intended project and apply the committed migrations. Existing deployed versions are recorded in the project migration ledger. Deploy `delete-account` with `--no-verify-jwt` so that the function can handle CORS preflights. It verifies the bearer token with Supabase Auth inside the function and requires explicit confirmation before administrative deletion.

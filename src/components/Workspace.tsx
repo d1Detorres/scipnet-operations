@@ -74,7 +74,7 @@ export default function Workspace({account,org,view,id,search}:{account:Account;
    <label>Motion<select value={motion} onChange={e=>setMotion(e.target.value)}><option value="system">System setting</option><option value="reduce">Reduce motion</option></select></label></div>}
  </header>
  <div className="workspace-layout"><aside id="workspace-nav" className={'workspace-nav '+(drawer?'drawer-open':'')}>
-   <div className="nav-org"><MonitorStatus>PERSONNEL NETWORK</MonitorStatus><b>{config.org.name}</b><span>{config.me.character}</span></div>
+   <div className="nav-org" style={{borderLeftColor:config.org.accent}}><MonitorStatus>PERSONNEL NETWORK</MonitorStatus><b>{config.org.name}</b><span>{config.me.character}</span></div>
    <nav aria-label="Workspace navigation">{groups.map(group=><div className="nav-group" key={group.name}><p>{group.name}</p>{group.entries.map(([target,label,Icon])=>
     <a href={path(target)} aria-current={view===target?'page':undefined} key={target}><Icon size={17}/>{label}</a>)}</div>)}
     {(can('invitations.manage')||can('audit.read')||can('moderation.manage'))&&<div className="nav-group"><p>Administration</p>
